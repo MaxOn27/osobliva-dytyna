@@ -10,6 +10,9 @@ export const config = {
   // Запасне значення, якщо raised.json недоступний.
   // Автоматично оновлюється з Monobank (див. scripts/fetch-jar.mjs).
   raised: 100,
+  // Адреса Cloudflare Worker, що віддає суму банки (див. worker/README.md).
+  // Порожньо — сайт бере суму з raised.json.
+  raisedApi: 'https://osobliva-dytyna-jar.osobliva-dytyna.workers.dev',
   defaultAmount: 500,
   quickAmounts: [100, 200, 500, 1000],
   deadline: '2026-12-30T23:59:59+02:00',
