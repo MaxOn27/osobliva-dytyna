@@ -1,0 +1,8 @@
+name = "osobliva-dytyna-jar"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+JAR_ID = "AY81jbvdgb"
+# Адреса(и) сайту через кому. Додайте власний домен, коли підключите.
+ALLOWED_ORIGINS = "https://maxon27.github.io"
