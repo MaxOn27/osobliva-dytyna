@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'   # оновлення суми з банки
 permissions:
   contents: read
   pages: write
@@ -20,6 +22,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Fetch jar balance
+        run: node scripts/fetch-jar.mjs
+        env:
+          MONO_TOKEN: ${{ secrets.MONO_TOKEN }}
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
