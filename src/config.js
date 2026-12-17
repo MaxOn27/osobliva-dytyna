@@ -7,8 +7,9 @@ export const config = {
 
   jarUrl: 'https://send.monobank.ua/jar/AY81jbvdgb',
   goal: 41000,
-  // Оновлюйте вручну, поки не підключене автоматичне оновлення (етап 2).
-  raised: 0,
+  // Запасне значення, якщо raised.json недоступний.
+  // Автоматично оновлюється з Monobank (див. scripts/fetch-jar.mjs).
+  raised: 100,
   defaultAmount: 500,
   quickAmounts: [100, 200, 500, 1000],
   deadline: '2026-12-30T23:59:59+02:00',

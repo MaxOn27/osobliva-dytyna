@@ -1,9 +1,12 @@
 import { config } from '../config'
 import { money, daysLeft, pluralDays } from '../format'
+import { useRaised } from '../useRaised'
 
 export default function Goal() {
-  const { goal, raised, deadline } = config
+  const { goal, deadline } = config
+  const raised = useRaised()
   const pct = Math.min(100, Math.round((raised / goal) * 100))
+  const pctLabel = raised > 0 && pct < 1 ? '<1%' : `${pct}%`
   const days = daysLeft(deadline)
   const date = new Date(deadline).toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' })
 
@@ -38,7 +41,7 @@ export default function Goal() {
           <div className="bar__fill" style={{ width: `${pct}%` }} />
         </div>
         <p className="goal__meta">
-          {pct}% від мети ·{' '}
+          {pctLabel} від мети ·{' '}
           {days > 0
             ? `до ${date} залишилось ${days} ${pluralDays(days)}`
             : `збір до ${date} завершено`}
