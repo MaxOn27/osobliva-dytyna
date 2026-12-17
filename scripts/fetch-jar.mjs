@@ -18,7 +18,9 @@ try {
   if (!res.ok) throw new Error(`Monobank API: ${res.status}`)
   const { jars = [] } = await res.json()
 
-  const jar = jars.find((j) => j.sendId === jarId || j.id === jarId)
+  // Monobank віддає sendId з префіксом "jar/", тому порівнюємо без нього.
+  const norm = (v) => String(v ?? '').replace(/^jar\//, '')
+  const jar = jars.find((j) => norm(j.sendId) === norm(jarId) || j.id === jarId)
   if (!jar) {
     console.log('Банку не знайдено. Доступні банки (sendId — назва):')
     for (const j of jars) console.log(` - ${j.sendId} — ${j.title}`)
