@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '*/15 * * * *'   # оновлення суми з банки
+    - cron: '*/5 * * * *'   # оновлення суми з банки
 permissions:
   contents: read
   pages: write
